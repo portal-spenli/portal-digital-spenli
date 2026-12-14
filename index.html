@@ -210,6 +210,69 @@ footer {
   color: #334155;
 }
 
+/* RUNNING TEXT INFORMASI */
+.running-info {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  margin: 18px auto;
+  max-width: 1100px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(0,0,0,.07);
+  border: 1px solid #e2e8f0;
+}
+
+.running-label {
+  flex-shrink: 0;
+  background: #174b80;
+  color: white;
+  padding: 14px 16px;
+  font-size: 12px;
+  font-weight: bold;
+  z-index: 1;
+}
+
+.running-window {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 13px 0;
+}
+
+.running-track {
+  display: flex;
+  width: max-content;
+  animation: runningMove 28s linear infinite;
+}
+
+.running-item {
+  flex-shrink: 0;
+  padding-right: 70px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #174b80;
+}
+
+.running-info:hover .running-track {
+  animation-play-state: paused;
+}
+
+@keyframes runningMove {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .running-track {
+    animation: none;
+  }
+}
+
 @media(max-width:480px) {
   header h1 { font-size: 22px; }
   .service-icon { font-size: 28px; }
@@ -227,6 +290,27 @@ footer {
   <p>SMP NEGERI 5 PRABUMULIH</p>
   <div class="motto">CREATIVE • RELIGIUS • EXCELLENT</div>
 </header>
+
+<!-- RUNNING TEXT INFORMASI SPENLI -->
+<div class="running-info">
+  <div class="running-label">
+    <span>📢</span> INFORMASI
+  </div>
+
+  <div class="running-window">
+    <div class="running-track">
+      <span class="running-item">
+        Selamat datang di Portal Digital SMP Negeri 5 Prabumulih.
+        Silakan gunakan layanan digital sekolah sesuai kebutuhan.
+      </span>
+
+      <span class="running-item" aria-hidden="true">
+        Selamat datang di Portal Digital SMP Negeri 5 Prabumulih.
+        Silakan gunakan layanan digital sekolah sesuai kebutuhan.
+      </span>
+    </div>
+  </div>
+</div>
 
 <main class="container">
 
