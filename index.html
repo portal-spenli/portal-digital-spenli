@@ -171,7 +171,29 @@ footer {
   margin: 15px 0 10px;
   font-size: 15px;
 }
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
 
+.password-wrapper input {
+  padding-right: 55px;
+}
+
+.password-wrapper .toggle-password {
+  position: absolute;
+  right: 8px;
+  top: 15px;
+  width: 42px;
+  height: 42px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: #475569;
+  font-size: 20px;
+  border: none;
+  cursor: pointer;
+}
 .login-box button {
   width: 100%;
   padding: 13px;
@@ -272,12 +294,22 @@ footer {
     <h2>Akses e-Rapor SPENLI</h2>
     <p>Masukkan password khusus portal untuk melanjutkan ke aplikasi e-Rapor.</p>
 
-    <input
-      type="password"
-      id="password"
-      placeholder="Masukkan password"
-      onkeydown="if(event.key==='Enter')checkPassword()"
-    >
+    <div class="password-wrapper">
+  <input
+    type="password"
+    id="password"
+    placeholder="Masukkan password"
+    onkeydown="if(event.key==='Enter')checkPassword()"
+  >
+
+  <button
+    type="button"
+    id="togglePassword"
+    class="toggle-password"
+    onclick="togglePassword()"
+    aria-label="Tampilkan password"
+  >👁</button>
+</div>
 
     <div id="message"></div>
 
@@ -302,7 +334,20 @@ const PORTAL_PASSWORD = "@spenli123456*";
 
 // Masukkan alamat Cloudflare Quick Tunnel e-Rapor.
 const ERAPOR_URL = "https://pizza-orbit-peer-allowance.trycloudflare.com";
+function togglePassword() {
+  const field = document.getElementById("password");
+  const button = document.getElementById("togglePassword");
 
+  if (field.type === "password") {
+    field.type = "text";
+    button.textContent = "🙈";
+    button.setAttribute("aria-label", "Sembunyikan password");
+  } else {
+    field.type = "password";
+    button.textContent = "👁";
+    button.setAttribute("aria-label", "Tampilkan password");
+  }
+}
 function showLogin() {
   document.getElementById("passwordPage").style.display = "flex";
   document.getElementById("password").focus();
