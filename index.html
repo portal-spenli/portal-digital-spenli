@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Portal Digital SPENLI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+header {
+  background: linear-gradient(135deg, #123d70, #1976d2);
+  color: white;
+  text-align: center;
+  padding: 45px 20px;
+}
+
+.logo {
+  width: 85px;
+  height: 85px;
+  margin: auto;
+  border-radius: 50%;
+  background: white;
+  color: #164779;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: bold;
+  border: 4px solid #dbeafe;
+}
+
+header h1 {
+  margin: 15px 0 5px;
+  font-size: 27px;
+}
+
+header p {
+  margin: 7px 0;
+  font-size: 14px;
+}
+
+.motto {
+  letter-spacing: 2px;
+  font-weight: bold;
+  font-size: 12px;
+  color: #dbeafe;
+}
+
+.container {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 0 18px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,.06);
+}
+
+.service {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.service-icon {
+  font-size: 35px;
+}
+
+.service-info {
+  flex: 1;
+}
+
+.service-info h3 {
+  margin: 0 0 7px;
+  color: #174b80;
+}
+
+.service-info p {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  border-radius: 9px;
+  font-weight: bold;
+}
+
+.open-button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  background: #1769c2;
+  color: white;
+  font-size: 15px;
+}
+
+.open-button:hover {
+  background: #104b91;
+}
+
+.coming {
+  opacity: .65;
+}
+
+footer {
+  text-align: center;
+  color: #64748b;
+  padding: 25px 15px;
+  font-size: 12px;
+}
+
+/* Halaman password */
+
+#passwordPage {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 35, 60, .95);
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-box {
+  background: white;
+  padding: 30px 25px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+}
+
+.login-box h2 {
+  color: #174b80;
+}
+
+.login-box p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  margin: 15px 0 10px;
+  font-size: 15px;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+}
+
+#message {
+  color: #dc2626;
+  font-size: 13px;
+}
+
+.cancel {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+@media(max-width:480px) {
+  header h1 { font-size: 22px; }
+  .service-icon { font-size: 28px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">5</div>
+  <h1>PORTAL DIGITAL SPENLI</h1>
+  <p>SMP NEGERI 5 PRABUMULIH</p>
+  <div class="motto">CREATIVE • RELIGIUS • EXCELLENT</div>
+</header>
+
+<main class="container">
+
+  <div class="section-title">
+    <h2>Layanan Digital Sekolah</h2>
+    <p>Pilih layanan yang ingin Anda gunakan.</p>
+  </div>
+
+  <div class="card">
+    <div class="service">
+      <div class="service-icon">🎓</div>
+      <div class="service-info">
+        <h3>e-Rapor SPENLI</h3>
+        <p>Aplikasi pengolahan nilai dan pengisian rapor siswa secara online.</p>
+      </div>
+    </div>
+
+    <button class="open-button" onclick="showLogin()">
+      BUKA APLIKASI e-RAPOR →
+    </button>
+  </div>
+
+  <div class="card coming">
+    <div class="service">
+      <div class="service-icon">📋</div>
+      <div class="service-info">
+        <h3>Aplikasi Absensi</h3>
+        <p>Layanan presensi guru dan siswa.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card coming">
+    <div class="service">
+      <div class="service-icon">📚</div>
+      <div class="service-info">
+        <h3>Buku Kemajuan Kelas</h3>
+        <p>Administrasi dan monitoring pembelajaran.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card coming">
+    <div class="service">
+      <div class="service-icon">💻</div>
+      <div class="service-info">
+        <h3>SPENLI CBT</h3>
+        <p>Ujian berbasis komputer.</p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  © 2026 SMP Negeri 5 Prabumulih<br>
+  Portal Digital SPENLI
+</footer>
+
+<!-- HALAMAN PASSWORD -->
+
+<div id="passwordPage">
+  <div class="login-box">
+    <div style="font-size:40px">🔐</div>
+    <h2>Akses e-Rapor SPENLI</h2>
+    <p>Masukkan password khusus portal untuk melanjutkan ke aplikasi e-Rapor.</p>
+
+    <input
+      type="password"
+      id="password"
+      placeholder="Masukkan password"
+      onkeydown="if(event.key==='Enter')checkPassword()"
+    >
+
+    <div id="message"></div>
+
+    <button onclick="checkPassword()" style="background:#1769c2;color:white">
+      MASUK KE e-RAPOR
+    </button>
+
+    <button class="cancel" onclick="closeLogin()">
+      BATAL
+    </button>
+  </div>
+</div>
+
+<script>
+
+// ===================================
+// PENGATURAN PORTAL DIGITAL SPENLI
+// ===================================
+
+// Ganti dengan password portal Anda sendiri.
+const PORTAL_PASSWORD = "GANTI_PASSWORD_ANDA";
+
+// Masukkan alamat Cloudflare Quick Tunnel e-Rapor.
+const ERAPOR_URL = "MASUKKAN_ALAMAT_QUICK_TUNNEL";
+
+function showLogin() {
+  document.getElementById("passwordPage").style.display = "flex";
+  document.getElementById("password").focus();
+}
+
+function closeLogin() {
+  document.getElementById("passwordPage").style.display = "none";
+  document.getElementById("password").value = "";
+  document.getElementById("message").textContent = "";
+}
+
+function checkPassword() {
+  const input = document.getElementById("password").value;
+
+  if (input === PORTAL_PASSWORD) {
+
+    if (ERAPOR_URL === "MASUKKAN_ALAMAT_QUICK_TUNNEL") {
+      document.getElementById("message").textContent =
+        "Alamat e-Rapor belum dikonfigurasi.";
+      return;
+    }
+
+    window.location.href = ERAPOR_URL;
+
+  } else {
+    document.getElementById("message").textContent =
+      "Password tidak sesuai. Silakan coba lagi.";
+  }
+}
+
+</script>
+
+</body>
+</html>
