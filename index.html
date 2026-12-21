@@ -73,6 +73,16 @@ header p {
   box-shadow: 0 4px 15px rgba(0,0,0,.06);
 }
 
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.service-grid .card {
+  margin-bottom: 0;
+}
+
 .service {
   display: flex;
   align-items: center;
@@ -114,6 +124,11 @@ button {
   background: #1769c2;
   color: white;
   font-size: 15px;
+}
+
+a.open-button {
+  text-align: center;
+  text-decoration: none;
 }
 
 .open-button:hover {
@@ -276,6 +291,7 @@ footer {
 @media(max-width:480px) {
   header h1 { font-size: 22px; }
   .service-icon { font-size: 28px; }
+  .service-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -368,6 +384,41 @@ footer {
   </div>
 
 </main>
+
+<section class="container" aria-labelledby="administrasi-title">
+  <div class="section-title">
+    <h2 id="administrasi-title">ADMINISTRASI PERSURATAN</h2>
+    <p>Pilih aplikasi agenda persuratan yang ingin Anda gunakan.</p>
+  </div>
+
+  <div class="service-grid">
+    <article class="card">
+      <div class="service">
+        <div class="service-icon" aria-hidden="true">📥</div>
+        <div class="service-info">
+          <h3>AGENDA SURAT MASUK</h3>
+          <p>Pencatatan surat masuk, pengelolaan arsip digital PDF/JPG/PNG, Kartu Kendali, dan cetak laporan agenda.</p>
+        </div>
+      </div>
+      <a class="open-button" href="https://script.google.com/macros/s/AKfycbynxpSYc2ytqWuETG4AFtKx9mpzd-ZDeyP_DgUFzCwsV8u-qhl-GQus9q-7r6jPtWvg/exec" target="_blank" rel="noopener noreferrer">
+        BUKA AGENDA SURAT MASUK →
+      </a>
+    </article>
+
+    <article class="card">
+      <div class="service">
+        <div class="service-icon" aria-hidden="true">📤</div>
+        <div class="service-info">
+          <h3>AGENDA SURAT KELUAR</h3>
+          <p>Pencatatan agenda surat keluar, kategori, pencarian, dan cetak laporan agenda.</p>
+        </div>
+      </div>
+      <a class="open-button" href="https://script.google.com/macros/s/AKfycbykKD1VGkxF3TtbFdqkRM3a3JhLHNgtRIQj3mgUXqk8NZq87qadu9Y8rZU5fEkwzJFB/exec" target="_blank" rel="noopener noreferrer">
+        BUKA AGENDA SURAT KELUAR →
+      </a>
+    </article>
+  </div>
+</section>
 
 <footer>
   © 2026 SMP Negeri 5 Prabumulih<br>
