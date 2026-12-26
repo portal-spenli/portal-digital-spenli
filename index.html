@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -8,300 +7,64 @@
 <title>Portal Digital SPENLI</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #f1f5f9; color: #1e293b; }
+header { background: linear-gradient(135deg, #123d70, #1976d2); color: white; text-align: center; padding: 45px 20px; }
+.logo { width: 100px; height: 100px; margin: auto; display: block; object-fit: contain; border-radius: 50%; background: white; padding: 3px; }
+header h1 { margin: 15px 0 5px; font-size: 27px; }
+header p { margin: 7px 0; font-size: 14px; }
+.motto { letter-spacing: 2px; font-weight: bold; font-size: 12px; color: #dbeafe; }
+.container { max-width: 900px; margin: 30px auto; padding: 0 18px; }
+.section-title { text-align: center; margin-bottom: 20px; }
+.card { background: white; padding: 22px; border-radius: 15px; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(0,0,0,.06); }
+.service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+.service-grid .card { margin-bottom: 0; }
+.service { display: flex; align-items: center; gap: 15px; }
+.service-icon { font-size: 35px; flex-shrink: 0; }
+.service-info { flex: 1; min-width: 0; }
+.service-info h3 { margin: 0 0 7px; color: #174b80; }
+.service-info p { margin: 0; font-size: 13px; color: #64748b; line-height: 1.5; }
+button { border: none; cursor: pointer; border-radius: 9px; font-weight: bold; }
+.open-button { display: block; width: 100%; padding: 14px; margin-top: 20px; background: #1769c2; color: white; font-size: 14px; }
+a.open-button { text-align: center; text-decoration: none; }
+.open-button:hover { background: #104b91; }
+.coming { opacity: .65; }
+footer { text-align: center; color: #64748b; padding: 25px 15px; font-size: 12px; }
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f1f5f9;
-  color: #1e293b;
-}
-
-header {
-  background: linear-gradient(135deg, #123d70, #1976d2);
-  color: white;
-  text-align: center;
-  padding: 45px 20px;
-}
-
-.logo {
-  width: 100px;
-  height: 100px;
-  margin: auto;
-  display: block;
-  object-fit: contain;
-  border-radius: 50%;
-  background: white;
-  padding: 3px;
-}
-
-header h1 {
-  margin: 15px 0 5px;
-  font-size: 27px;
-}
-
-header p {
-  margin: 7px 0;
-  font-size: 14px;
-}
-
-.motto {
-  letter-spacing: 2px;
-  font-weight: bold;
-  font-size: 12px;
-  color: #dbeafe;
-}
-
-.container {
-  max-width: 650px;
-  margin: 30px auto;
-  padding: 0 18px;
-}
-
-.section-title {
-  text-align: center;
-  margin-bottom: 20px;
-}
-
-.card {
-  background: white;
-  padding: 22px;
-  border-radius: 15px;
-  margin-bottom: 15px;
-  box-shadow: 0 4px 15px rgba(0,0,0,.06);
-}
-
-.service-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 15px;
-}
-
-.service-grid .card {
-  margin-bottom: 0;
-}
-
-.service {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
-
-.service-icon {
-  font-size: 35px;
-}
-
-.service-info {
-  flex: 1;
-}
-
-.service-info h3 {
-  margin: 0 0 7px;
-  color: #174b80;
-}
-
-.service-info p {
-  margin: 0;
-  font-size: 13px;
-  color: #64748b;
-  line-height: 1.5;
-}
-
-button {
-  border: none;
-  cursor: pointer;
-  border-radius: 9px;
-  font-weight: bold;
-}
-
-.open-button {
-  display: block;
-  width: 100%;
-  padding: 14px;
-  margin-top: 20px;
-  background: #1769c2;
-  color: white;
-  font-size: 15px;
-}
-
-a.open-button {
-  text-align: center;
-  text-decoration: none;
-}
-
-.open-button:hover {
-  background: #104b91;
-}
-
-.coming {
-  opacity: .65;
-}
-
-footer {
-  text-align: center;
-  color: #64748b;
-  padding: 25px 15px;
-  font-size: 12px;
-}
-
-/* Halaman password */
-
-#passwordPage {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(15, 35, 60, .95);
-  z-index: 10;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.login-box {
-  background: white;
-  padding: 30px 25px;
-  border-radius: 16px;
-  width: 100%;
-  max-width: 380px;
-  text-align: center;
-}
-
-.login-box h2 {
-  color: #174b80;
-}
-
-.login-box p {
-  color: #64748b;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.login-box input {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  margin: 15px 0 10px;
-  font-size: 15px;
-}
-.password-wrapper {
-  position: relative;
-  width: 100%;
-}
-
-.password-wrapper input {
-  padding-right: 55px;
-}
-
-.password-wrapper .toggle-password {
-  position: absolute;
-  right: 8px;
-  top: 15px;
-  width: 42px;
-  height: 42px;
-  margin: 0;
-  padding: 0;
-  background: transparent;
-  color: #475569;
-  font-size: 20px;
-  border: none;
-  cursor: pointer;
-}
-.login-box button {
-  width: 100%;
-  padding: 13px;
-  margin-top: 8px;
-}
-
-#message {
-  color: #dc2626;
-  font-size: 13px;
-}
-
-.cancel {
-  background: #e2e8f0;
-  color: #334155;
-}
+/* Halaman password e-Rapor - dipertahankan untuk penggunaan mendatang */
+#passwordPage { display: none; position: fixed; inset: 0; background: rgba(15, 35, 60, .95); z-index: 10; align-items: center; justify-content: center; padding: 20px; }
+.login-box { background: white; padding: 30px 25px; border-radius: 16px; width: 100%; max-width: 380px; text-align: center; }
+.login-box h2 { color: #174b80; }
+.login-box p { color: #64748b; font-size: 13px; line-height: 1.5; }
+.login-box input { width: 100%; padding: 13px; border: 1px solid #cbd5e1; border-radius: 8px; margin: 15px 0 10px; font-size: 15px; }
+.password-wrapper { position: relative; width: 100%; }
+.password-wrapper input { padding-right: 55px; }
+.password-wrapper .toggle-password { position: absolute; right: 8px; top: 15px; width: 42px; height: 42px; margin: 0; padding: 0; background: transparent; color: #475569; font-size: 20px; border: none; cursor: pointer; }
+.login-box button { width: 100%; padding: 13px; margin-top: 8px; }
+#message { color: #dc2626; font-size: 13px; }
+.cancel { background: #e2e8f0; color: #334155; }
 
 /* RUNNING TEXT INFORMASI */
-.running-info {
-  display: flex;
-  align-items: center;
-  background: #ffffff;
-  margin: 18px auto;
-  max-width: 1100px;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 3px 12px rgba(0,0,0,.07);
-  border: 1px solid #e2e8f0;
-}
-
-.running-label {
-  flex-shrink: 0;
-  background: #174b80;
-  color: white;
-  padding: 14px 16px;
-  font-size: 12px;
-  font-weight: bold;
-  z-index: 1;
-}
-
-.running-window {
-  flex: 1;
-  overflow: hidden;
-  white-space: nowrap;
-  padding: 13px 0;
-}
-
-.running-track {
-  display: flex;
-  width: max-content;
-  animation: runningMove 28s linear infinite;
-}
-
-.running-item {
-  flex-shrink: 0;
-  padding-right: 70px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #174b80;
-}
-
-.running-info:hover .running-track {
-  animation-play-state: paused;
-}
-
-@keyframes runningMove {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .running-track {
-    animation: none;
-  }
-}
-
-@media(max-width:480px) {
+.running-info { display: flex; align-items: center; background: #ffffff; margin: 18px auto; max-width: 1100px; border-radius: 10px; overflow: hidden; box-shadow: 0 3px 12px rgba(0,0,0,.07); border: 1px solid #e2e8f0; }
+.running-label { flex-shrink: 0; background: #174b80; color: white; padding: 14px 16px; font-size: 12px; font-weight: bold; z-index: 1; }
+.running-window { flex: 1; overflow: hidden; white-space: nowrap; padding: 13px 0; }
+.running-track { display: flex; width: max-content; animation: runningMove 28s linear infinite; }
+.running-item { flex-shrink: 0; padding-right: 70px; font-size: 14px; font-weight: 600; color: #174b80; }
+.running-info:hover .running-track { animation-play-state: paused; }
+@keyframes runningMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .running-track { animation: none; } }
+@media(max-width:600px) {
   header h1 { font-size: 22px; }
   .service-icon { font-size: 28px; }
   .service-grid { grid-template-columns: 1fr; }
+  .card { padding: 18px; }
 }
 </style>
 </head>
 
 <body>
-
 <header>
-  <img src="Logo%20SMPN%205%20Baru.png"
-     alt="Logo SMP Negeri 5 Prabumulih"
-     class="logo">
+  <img src="Logo%20SMPN%205%20Baru.png" alt="Logo SMP Negeri 5 Prabumulih" class="logo">
   <h1>PORTAL DIGITAL SPENLI</h1>
   <p>SMP NEGERI 5 PRABUMULIH</p>
   <div class="motto">CREATIVE • RELIGIUS • EXCELLENT</div>
@@ -309,10 +72,7 @@ footer {
 
 <!-- RUNNING TEXT INFORMASI SPENLI -->
 <div class="running-info">
-  <div class="running-label">
-    <span>📢</span> INFORMASI
-  </div>
-
+  <div class="running-label"><span>📢</span> INFORMASI</div>
   <div class="running-window">
     <div class="running-track">
       <span class="running-item">
@@ -321,7 +81,6 @@ footer {
         "YANG MENGATAKAN BERAS TERLALU MAHAL, SURUH MEREKA IKUT KAU TANAM BERAS. KALAU PETANI BERAS ENGGAK BOLEH DAPAT PENGHASILAN YANG TINGGI, YA, SURUH MEREKA TANAM PADI SENDIRI."
         "HEI KAU INFLUENCER-INFLUENCER YANG CANTIK-CANTIK. KITA TAHU SEMUA, KITA BUKAN ANAK KECIL, YA. JANGAN KORBANKAN MASA DEPAN RAKYAT KITA HANYA UNTUK KAU MENIKMATI SESUATU."
       </span>
-
       <span class="running-item" aria-hidden="true">
         "UNTUK APA SAUDARA JADI SARJANA? UNTUK APA SAUDARA KULIAH DI SINI, KALAU ENGGAK ADA MAKAN? YANG PALING PENTING BAGI SUATU NEGARA ADALAH MAKAN, PANGAN.".
         "TERSERAH PAKAR-PAKAR YANG MENGANGGAP DIRINYA PAKAR. SAKING PINTARNYA, SAKING PINTARNYA JADI GOBLOK.".
@@ -333,13 +92,13 @@ footer {
 </div>
 
 <main class="container">
-
   <div class="section-title">
     <h2>Layanan Digital Sekolah</h2>
     <p>Pilih layanan yang ingin Anda gunakan.</p>
   </div>
 
-  <div class="card">
+  <!-- e-Rapor disembunyikan sementara; kode password dan URL tetap dipertahankan di bawah -->
+  <div class="card" hidden>
     <div class="service">
       <div class="service-icon">🎓</div>
       <div class="service-info">
@@ -347,42 +106,54 @@ footer {
         <p>Aplikasi pengolahan nilai dan pengisian rapor siswa secara online.</p>
       </div>
     </div>
-
-    <button class="open-button" onclick="showLogin()">
-      BUKA APLIKASI e-RAPOR →
-    </button>
+    <button class="open-button" onclick="showLogin()">BUKA APLIKASI e-RAPOR →</button>
   </div>
 
-  <div class="card coming">
-    <div class="service">
-      <div class="service-icon">📋</div>
-      <div class="service-info">
-        <h3>Aplikasi Absensi</h3>
-        <p>Layanan presensi guru dan siswa.</p>
+  <div class="service-grid">
+    <article class="card">
+      <div class="service">
+        <div class="service-icon" aria-hidden="true">📊</div>
+        <div class="service-info">
+          <h3>SISTEM LAPORAN ABSENSI SISWA</h3>
+          <p>Pengelolaan rekap dan laporan ketidakhadiran siswa.</p>
+        </div>
       </div>
-    </div>
-  </div>
+      <a class="open-button" href="https://script.google.com/a/macros/admin.smp.belajar.id/s/AKfycbx_HRQWheLaAq05IetBCACEOtCZbkzgbsHs-A0qQosgggwQOMxYg9O9BQ-c4iQJf89D/exec" target="_blank" rel="noopener noreferrer">BUKA SISTEM LAPORAN ABSENSI →</a>
+    </article>
 
-  <div class="card coming">
-    <div class="service">
-      <div class="service-icon">📚</div>
-      <div class="service-info">
-        <h3>Buku Kemajuan Kelas</h3>
-        <p>Administrasi dan monitoring pembelajaran.</p>
+    <article class="card">
+      <div class="service">
+        <div class="service-icon" aria-hidden="true">🔎</div>
+        <div class="service-info">
+          <h3>APLIKASI PENCARIAN DATA SISWA</h3>
+          <p>Pencarian informasi dan data peserta didik.</p>
+        </div>
       </div>
-    </div>
-  </div>
+      <a class="open-button" href="https://script.google.com/a/macros/admin.smp.belajar.id/s/AKfycbyEcAD6nLX2nc5H-BhZD0VkQUgi-zoaL393RuU9csAuDy3MwY4wdJ6QfKXim6Ck3uW_/exec" target="_blank" rel="noopener noreferrer">BUKA PENCARIAN DATA SISWA →</a>
+    </article>
 
-  <div class="card coming">
-    <div class="service">
-      <div class="service-icon">💻</div>
-      <div class="service-info">
-        <h3>SPENLI CBT</h3>
-        <p>Ujian berbasis komputer.</p>
+    <article class="card">
+      <div class="service">
+        <div class="service-icon" aria-hidden="true">📚</div>
+        <div class="service-info">
+          <h3>APLIKASI KEMAJUAN KELAS</h3>
+          <p>Administrasi pembelajaran dan monitoring kemajuan kelas.</p>
+        </div>
       </div>
-    </div>
-  </div>
+      <a class="open-button" href="https://script.google.com/a/macros/admin.smp.belajar.id/s/AKfycbxjdHqT-8odDv8t62lpYlcj6110EBPwuCiDWWFwFbvuOiM3mhK5IlGNuzyslYU6Kf38/exec" target="_blank" rel="noopener noreferrer">BUKA APLIKASI KEMAJUAN KELAS →</a>
+    </article>
 
+    <!-- SPENLI CBT disembunyikan sementara -->
+    <article class="card coming" hidden>
+      <div class="service">
+        <div class="service-icon">💻</div>
+        <div class="service-info">
+          <h3>SPENLI CBT</h3>
+          <p>Ujian berbasis komputer.</p>
+        </div>
+      </div>
+    </article>
+  </div>
 </main>
 
 <section class="container" aria-labelledby="administrasi-title">
@@ -390,7 +161,6 @@ footer {
     <h2 id="administrasi-title">ADMINISTRASI PERSURATAN</h2>
     <p>Pilih aplikasi agenda persuratan yang ingin Anda gunakan.</p>
   </div>
-
   <div class="service-grid">
     <article class="card">
       <div class="service">
@@ -400,9 +170,7 @@ footer {
           <p>Pencatatan surat masuk, pengelolaan arsip digital PDF/JPG/PNG, Kartu Kendali, dan cetak laporan agenda.</p>
         </div>
       </div>
-      <a class="open-button" href="https://script.google.com/macros/s/AKfycbynxpSYc2ytqWuETG4AFtKx9mpzd-ZDeyP_DgUFzCwsV8u-qhl-GQus9q-7r6jPtWvg/exec" target="_blank" rel="noopener noreferrer">
-        BUKA AGENDA SURAT MASUK →
-      </a>
+      <a class="open-button" href="https://script.google.com/macros/s/AKfycbynxpSYc2ytqWuETG4AFtKx9mpzd-ZDeyP_DgUFzCwsV8u-qhl-GQus9q-7r6jPtWvg/exec" target="_blank" rel="noopener noreferrer">BUKA AGENDA SURAT MASUK →</a>
     </article>
 
     <article class="card">
@@ -413,9 +181,7 @@ footer {
           <p>Pencatatan agenda surat keluar, kategori, pencarian, dan cetak laporan agenda.</p>
         </div>
       </div>
-      <a class="open-button" href="https://script.google.com/macros/s/AKfycbykKD1VGkxF3TtbFdqkRM3a3JhLHNgtRIQj3mgUXqk8NZq87qadu9Y8rZU5fEkwzJFB/exec" target="_blank" rel="noopener noreferrer">
-        BUKA AGENDA SURAT KELUAR →
-      </a>
+      <a class="open-button" href="https://script.google.com/macros/s/AKfycbykKD1VGkxF3TtbFdqkRM3a3JhLHNgtRIQj3mgUXqk8NZq87qadu9Y8rZU5fEkwzJFB/exec" target="_blank" rel="noopener noreferrer">BUKA AGENDA SURAT KELUAR →</a>
     </article>
   </div>
 </section>
@@ -425,58 +191,34 @@ footer {
   Portal Digital SPENLI
 </footer>
 
-<!-- HALAMAN PASSWORD -->
-
+<!-- HALAMAN PASSWORD e-Rapor: dipertahankan meskipun menu sedang disembunyikan -->
 <div id="passwordPage">
   <div class="login-box">
     <div style="font-size:40px">🔐</div>
     <h2>Akses e-Rapor SPENLI</h2>
     <p>Masukkan password khusus portal untuk melanjutkan ke aplikasi e-Rapor.</p>
-
     <div class="password-wrapper">
-  <input
-    type="password"
-    id="password"
-    placeholder="Masukkan password"
-    onkeydown="if(event.key==='Enter')checkPassword()"
-  >
-
-  <button
-    type="button"
-    id="togglePassword"
-    class="toggle-password"
-    onclick="togglePassword()"
-    aria-label="Tampilkan password"
-  >👁</button>
-</div>
-
+      <input type="password" id="password" placeholder="Masukkan password" onkeydown="if(event.key==='Enter')checkPassword()">
+      <button type="button" id="togglePassword" class="toggle-password" onclick="togglePassword()" aria-label="Tampilkan password">👁</button>
+    </div>
     <div id="message"></div>
-
-    <button onclick="checkPassword()" style="background:#1769c2;color:white">
-      MASUK KE e-RAPOR
-    </button>
-
-    <button class="cancel" onclick="closeLogin()">
-      BATAL
-    </button>
+    <button onclick="checkPassword()" style="background:#1769c2;color:white">MASUK KE e-RAPOR</button>
+    <button class="cancel" onclick="closeLogin()">BATAL</button>
   </div>
 </div>
 
 <script>
-
 // ===================================
 // PENGATURAN PORTAL DIGITAL SPENLI
 // ===================================
-
 // Ganti dengan password portal Anda sendiri.
 const PORTAL_PASSWORD = "@spenli123456*";
-
-// Masukkan alamat Cloudflare Quick Tunnel e-Rapor.
+// Alamat Cloudflare Quick Tunnel e-Rapor dipertahankan.
 const ERAPOR_URL = "https://soccer-gregory-outsourcing-hotels.trycloudflare.com";
+
 function togglePassword() {
   const field = document.getElementById("password");
   const button = document.getElementById("togglePassword");
-
   if (field.type === "password") {
     field.type = "text";
     button.textContent = "🙈";
@@ -491,33 +233,23 @@ function showLogin() {
   document.getElementById("passwordPage").style.display = "flex";
   document.getElementById("password").focus();
 }
-
 function closeLogin() {
   document.getElementById("passwordPage").style.display = "none";
   document.getElementById("password").value = "";
   document.getElementById("message").textContent = "";
 }
-
 function checkPassword() {
   const input = document.getElementById("password").value;
-
   if (input === PORTAL_PASSWORD) {
-
     if (ERAPOR_URL === "MASUKKAN_ALAMAT_QUICK_TUNNEL") {
-      document.getElementById("message").textContent =
-        "Alamat e-Rapor belum dikonfigurasi.";
+      document.getElementById("message").textContent = "Alamat e-Rapor belum dikonfigurasi.";
       return;
     }
-
     window.location.href = ERAPOR_URL;
-
   } else {
-    document.getElementById("message").textContent =
-      "Password tidak sesuai. Silakan coba lagi.";
+    document.getElementById("message").textContent = "Password tidak sesuai. Silakan coba lagi.";
   }
 }
-
 </script>
-
 </body>
 </html>
